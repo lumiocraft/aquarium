@@ -53,7 +53,7 @@ go run . --export-sheet themes.png
 
 ## Testing limits
 
-Race tests, model tests, Windows-target vet and amd64/arm64 cross-builds have passed. Preview PNG and GIF frames were inspected. A Windows CI selftest is configured but pending first publication. No interactive manual Windows testing yet: fullscreen behavior, multi-monitor positioning/scaling, real audio devices and startup need checking on real PCs. The simulation is for fun, not a model of fish care.
+Race tests, model tests, Windows-target vet and amd64/arm64 cross-builds have passed. Preview PNG and GIF frames were inspected. The Windows CI selftest passes on every push (it runs the paint loop headless, so CI shows no tank window). No interactive manual Windows testing yet: fullscreen behavior, multi-monitor positioning/scaling, real audio devices and startup need checking on real PCs. The simulation is for fun, not a model of fish care.
 
 ## License
 
