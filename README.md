@@ -1,5 +1,7 @@
 # Lumio Aquarium
 
+[![CI](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-aquarium)](https://github.com/lumiocraft/lumio-aquarium/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A little music-reactive pixel fish tank for the corner of your desktop. Six kinds of fish, five color themes, bubbles, seaweed, and a tiny feeding ritual. No dying fish, chores or guilt when you close it.
 
 ![Original pixel aquarium, scripted preview](assets/demo.gif)
@@ -57,4 +59,4 @@ Race tests, model tests, Windows-target vet and amd64/arm64 cross-builds have pa
 
 ## License
 
-MIT, original code and pixel art. The only external module is `golang.org/x/sys`, BSD-style license, included in NOTICE. No assets or code copied from another aquarium project.
+MIT, original code and pixel art. The only external module is `golang.org/x/sys`, BSD-style license, included in NOTICE.md. No assets or code copied from another aquarium project.
