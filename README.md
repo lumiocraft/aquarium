@@ -1,2 +1,60 @@
-# lumio-aquarium
-Music-reactive pixel fish tank for your Windows desktop. Original art, tiny, offline, MIT.
+# Lumio Aquarium
+
+A little music-reactive pixel fish tank for the corner of your desktop. Six kinds of fish, five color themes, bubbles, seaweed, and a tiny feeding ritual. No dying fish, chores or guilt when you close it.
+
+![Original pixel aquarium, scripted preview](assets/demo.gif)
+
+## Portable Windows app
+
+Download the ZIP from **Releases**, extract it, run `lumio-aquarium.exe`. Pick `amd64` for most PCs or `arm64` for Windows on ARM. No installer, login or internet needed. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
+
+## Play
+
+- Play music or a video in any desktop app: fish move faster with energy, water brightens softly on beats, bubbles speed up, and a small meter pulses along. This reads only the Windows output peak level, not raw audio.
+- **React to desktop audio** can be switched off; **Demo rhythm** works without a sound device. **Reduced motion** removes beat hops and brightness pulses.
+- Click anywhere in the tank to sprinkle food. Fish turn toward it, eat it and show little hearts. Uneaten food fades away. There is a short cooldown and a cap on particles, so repeated clicking cannot fill the screen forever.
+- Drag the tank to move it. Right-click the tank or tray icon for controls.
+- Pick **Coral dawn**, **Moon lagoon**, **Mint pond**, **Peach soda** or **Deep sea**.
+- Pick 4, 8, 12 or 18 fish. Clownfish, tang, goldfish, guppy, puffer and betta designs are original pixel doodles, not an accurate marine habitat simulation. Changing the count resets the fish positions.
+- Four sizes: 320x200, 640x400, 960x600, 1280x800, drawn with crisp nearest-neighbor pixels.
+- Pause, bubbles on/off, optional click-through, hide during fullscreen apps, and opt-in startup.
+- Left-click the tray icon to feed at the center. When click-through is on, the tray remains usable.
+
+![Five themes](assets/themes.png)
+
+## Local and simple
+
+No network calls, analytics, microphone, screen capture, keyboard hook, raw audio capture, accounts or cloud sync. A Windows speaker meter supplies one loudness number per sample; nothing is recorded. Position, size, fish count, theme and settings save under `%AppData%\Lumio\Aquarium\config.json`. Fish positions and food are not saved. The tank resets when restarted. Nothing needs feeding while the app is closed.
+
+**Start with Windows** adds a current-user Run entry only when enabled. Turn it off before deleting the executable. Delete the config folder to reset settings. Fullscreen hiding uses Windows' notification-state hint, which is a heuristic, not perfect game detection. The tank is opaque, not a live wallpaper; keep it small or use click-through so it stays out of the way.
+
+Go + plain Win32, no cgo, GUI framework or runtime download. Simulation and render loops slow while paused or hidden. No measured RAM/CPU claim.
+
+## Build
+
+Go 1.22+:
+
+```sh
+go test ./...
+go vet ./...
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o lumio-aquarium.exe .
+```
+
+`sh build.sh` or `./build.ps1` creates a portable ZIP. The release workflow builds amd64/arm64 ZIPs and SHA256 checksums.
+
+Preview on any Go platform:
+
+```sh
+go run . --export-gif demo.gif
+go run . --export-sheet themes.png
+```
+
+`lumio-aquarium.exe --selftest` opens a window, changes all themes, feeds fish and checks painted pixels before exiting. Unit tests exercise bounded fish, pause, feeding cooldown, food cleanup and theme renders.
+
+## Testing limits
+
+Race tests, model tests, Windows-target vet and amd64/arm64 cross-builds have passed. Preview PNG and GIF frames were inspected. A Windows CI selftest is configured but pending first publication. No interactive manual Windows testing yet: fullscreen behavior, multi-monitor positioning/scaling, real audio devices and startup need checking on real PCs. The simulation is for fun, not a model of fish care.
+
+## License
+
+MIT, original code and pixel art. The only external module is `golang.org/x/sys`, BSD-style license, included in NOTICE. No assets or code copied from another aquarium project.
