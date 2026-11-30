@@ -4,8 +4,8 @@ package main
 import (
 	"flag"
 	"fmt"
-	"github.com/botyoiu852/lumio-aquarium/internal/aquarium"
-	"github.com/botyoiu852/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/lumio-aquarium/internal/aquarium"
+	"github.com/lumiocraft/lumio-aquarium/internal/beat"
 	"image"
 	"image/color"
 	"image/draw"

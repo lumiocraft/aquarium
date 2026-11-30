@@ -1,7 +1,7 @@
 package aquarium
 
 import (
-	"github.com/botyoiu852/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/lumio-aquarium/internal/beat"
 	"math"
 	"testing"
 )

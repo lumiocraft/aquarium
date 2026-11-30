@@ -21,8 +21,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/botyoiu852/lumio-aquarium/internal/aquarium"
-	"github.com/botyoiu852/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/lumio-aquarium/internal/aquarium"
+	"github.com/lumiocraft/lumio-aquarium/internal/beat"
 )
 
 var (
@@ -131,7 +131,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioAquarium"
-	repoURL    = "https://github.com/botyoiu852/lumio-aquarium"
+	repoURL    = "https://github.com/lumiocraft/lumio-aquarium"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)
