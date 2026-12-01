@@ -1,6 +1,6 @@
 # Lumio Aquarium
 
-[![CI](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-aquarium)](https://github.com/lumiocraft/lumio-aquarium/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-aquarium?color=555555)](https://github.com/lumiocraft/lumio-aquarium/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 A little music-reactive pixel fish tank for the corner of your desktop. Six kinds of fish, five color themes, bubbles, seaweed, and a tiny feeding ritual. No dying fish, chores or guilt when you close it.
 
