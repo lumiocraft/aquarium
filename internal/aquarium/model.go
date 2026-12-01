@@ -32,7 +32,7 @@ type Model struct {
 	Effects      bool
 }
 
-var ThemeNames = []string{"Coral dawn", "Moon lagoon", "Mint pond", "Peach soda", "Deep sea"}
+var ThemeNames = []string{"Coral dawn", "Ember night", "Meadow pond", "Peach soda", "Deep ember"}
 var FishNames = []string{"Clownfish", "Tang", "Goldfish", "Guppy", "Puffer", "Betta"}
 
 func New(seed int64, count int) *Model {

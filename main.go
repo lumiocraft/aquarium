@@ -14,7 +14,7 @@ import (
 	"os"
 )
 
-var version = "1.0.0"
+var version = "1.0.1"
 
 func main() {
 	gif := flag.String("export-gif", "", "export demo GIF")
@@ -53,7 +53,7 @@ func main() {
 	case *sheet != "":
 		r := aquarium.NewRenderer(2)
 		im := image.NewRGBA(image.Rect(0, 0, 1280, 1200))
-		draw.Draw(im, im.Bounds(), &image.Uniform{color.RGBA{246, 242, 255, 255}}, image.Point{}, draw.Src)
+		draw.Draw(im, im.Bounds(), &image.Uniform{color.RGBA{245, 241, 232, 255}}, image.Point{}, draw.Src)
 		for i := 0; i < 5; i++ {
 			m := aquarium.New(int64(i+1), 10)
 			m.Theme = i

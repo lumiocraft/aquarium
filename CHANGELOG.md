@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Warm palette restyle: all five themes now use coral, amber, leaf, peach and ember tones (no blue, violet or cyan hues). Moon lagoon is now Ember night, Mint pond is Meadow pond, Deep sea is Deep ember.
+- Water is a solid fill with a surface splash band; the top-to-bottom water gradient is gone.
+- Fish colors restyled warm: coral and leaf replace the blue and purple fish.
+- README images regenerated with the real renderer.
+
 ## 1.0.0
 
 - Desktop-audio response, beat-reactive water/fish, energy meter, demo rhythm, reduced motion.

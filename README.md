@@ -16,7 +16,7 @@ Download the ZIP from **Releases**, extract it, run `lumio-aquarium.exe`. Pick `
 - **React to desktop audio** can be switched off; **Demo rhythm** works without a sound device. **Reduced motion** removes beat hops and brightness pulses.
 - Click anywhere in the tank to sprinkle food. Fish turn toward it, eat it and show little hearts. Uneaten food fades away. There is a short cooldown and a cap on particles, so repeated clicking cannot fill the screen forever.
 - Drag the tank to move it. Right-click the tank or tray icon for controls.
-- Pick **Coral dawn**, **Moon lagoon**, **Mint pond**, **Peach soda** or **Deep sea**.
+- Pick **Coral dawn**, **Ember night**, **Meadow pond**, **Peach soda** or **Deep ember**.
 - Pick 4, 8, 12 or 18 fish. Clownfish, tang, goldfish, guppy, puffer and betta designs are original pixel doodles, not an accurate marine habitat simulation. Changing the count resets the fish positions.
 - Four sizes: 320x200, 640x400, 960x600, 1280x800, drawn with crisp nearest-neighbor pixels.
 - Pause, bubbles on/off, optional click-through, hide during fullscreen apps, and opt-in startup.

@@ -10,12 +10,14 @@ type Palette struct{ Top, Bottom, Sand, Edge, Plant, Rock color.RGBA }
 
 func rgba(x uint32) color.RGBA { return color.RGBA{uint8(x >> 16), uint8(x >> 8), uint8(x), 255} }
 
+// Warm palette: no blue, violet or cyan hues, solid fills only.
+// Top is the surface splash tone, Bottom the solid water fill.
 var themes = []Palette{
-	{rgba(0x8ee2ed), rgba(0x376f9b), rgba(0xf5d9a2), rgba(0x34425e), rgba(0x46b68a), rgba(0xa99ac2)},
-	{rgba(0x302e64), rgba(0x152b4c), rgba(0x8a90b0), rgba(0x25233e), rgba(0x5ac6bb), rgba(0x6a6090)},
-	{rgba(0xc8f5d8), rgba(0x7bc8bd), rgba(0xeee2bc), rgba(0x37515c), rgba(0x4e9e6e), rgba(0x95b1a1)},
-	{rgba(0xffd3d8), rgba(0xae99c9), rgba(0xffe1bc), rgba(0x664c73), rgba(0x6bb3a4), rgba(0xbba3bd)},
-	{rgba(0x163b65), rgba(0x0a1939), rgba(0x485278), rgba(0x141c34), rgba(0x379bad), rgba(0x525b90)},
+	{rgba(0xffd9a8), rgba(0xe8956b), rgba(0xf5d9a2), rgba(0x6b4a3a), rgba(0x5d9b53), rgba(0xa08570)},
+	{rgba(0x8a5a3a), rgba(0x33251f), rgba(0xd9b98a), rgba(0x241a15), rgba(0x7a9b4d), rgba(0x6a5a48)},
+	{rgba(0xe4f0c0), rgba(0xa8c97a), rgba(0xeee2bc), rgba(0x4a5230), rgba(0x4e9e6e), rgba(0x95a184)},
+	{rgba(0xffe1bc), rgba(0xf5b8a0), rgba(0xffe8c8), rgba(0x8a5a48), rgba(0x6bb37a), rgba(0xc09a88)},
+	{rgba(0xb36a4a), rgba(0x4a2c22), rgba(0xcaa678), rgba(0x2b1a14), rgba(0x6a8b4d), rgba(0x7a6252)},
 }
 
 type Renderer struct {
@@ -56,13 +58,13 @@ func mix(a, b color.RGBA, f float64) color.RGBA {
 }
 func (r *Renderer) Render(m *Model) *image.RGBA {
 	p := themes[m.Theme%len(themes)]
-	for y := 0; y < 200; y++ {
-		c := mix(p.Top, p.Bottom, float64(y)/200)
-		if m.MusicOn && !m.Reduced {
-			c = mix(c, p.Top, m.Pulse*.1)
-		}
-		r.rect(0, y, 320, 1, c)
+	// Solid water fill; the surface gets one lighter splash band.
+	water := p.Bottom
+	if m.MusicOn && !m.Reduced {
+		water = mix(water, p.Top, m.Pulse*.1)
 	}
+	r.rect(0, 0, 320, 181, water)
+	r.rect(5, 6, 310, 2, mix(p.Top, p.Bottom, .5))
 	r.rect(0, 181, 320, 19, p.Sand)
 	for i := 0; i < 42; i++ {
 		x, y := (i*71)%316, 184+(i*17)%14
@@ -82,8 +84,8 @@ func (r *Renderer) Render(m *Model) *image.RGBA {
 		if m.Effects {
 			x, y := int(b.X), int(b.Y)
 			r.ellipse(x, y, int(b.R)+1, int(b.R)+1, mix(p.Top, color.RGBA{255, 255, 255, 255}, .4))
-			r.ellipse(x, y, int(b.R), int(b.R), mix(p.Top, p.Bottom, yf(y)))
-			r.px(x-1, y-1, rgba(0xeaffff))
+			r.ellipse(x, y, int(b.R), int(b.R), water)
+			r.px(x-1, y-1, rgba(0xfffef2))
 		}
 	}
 	for _, f := range m.Fish {
@@ -136,7 +138,6 @@ func (r *Renderer) Render(m *Model) *image.RGBA {
 	}
 	return r.im
 }
-func yf(y int) float64 { return math.Max(0, math.Min(1, float64(y)/200)) }
 func (r *Renderer) fish(f Fish, t float64, edge color.RGBA, pulse float64, reduced bool) {
 	x, y := int(f.X), int(f.Y)
 	if !reduced {
@@ -146,7 +147,7 @@ func (r *Renderer) fish(f Fish, t float64, edge color.RGBA, pulse float64, reduc
 	if f.VX < 0 {
 		flip = -1
 	}
-	col := []color.RGBA{rgba(0xffa644), rgba(0x62a5ff), rgba(0xffcf65), rgba(0xf0a9ff), rgba(0xd5dc8d), rgba(0xff748e)}[f.Kind%6]
+	col := []color.RGBA{rgba(0xffa644), rgba(0xe07856), rgba(0xffcf65), rgba(0x5d9b53), rgba(0xd5dc8d), rgba(0xff748e)}[f.Kind%6]
 	w, h := 10, 6
 	if f.Kind == 4 {
 		w, h = 8, 8
@@ -174,8 +175,8 @@ func (r *Renderer) fish(f Fish, t float64, edge color.RGBA, pulse float64, reduc
 		}
 	}
 	if f.Kind == 1 {
-		r.rect(x-4, y-3, 9, 2, rgba(0x2e548e))
-		r.rect(x-1, y+1, 7, 2, rgba(0x2e548e))
+		r.rect(x-4, y-3, 9, 2, rgba(0x8a4a2e))
+		r.rect(x-1, y+1, 7, 2, rgba(0x8a4a2e))
 	}
 	if f.Kind == 2 || f.Kind == 3 {
 		r.rect(x-4, y-h-3, 6, 3, col)
