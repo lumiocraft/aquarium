@@ -1,4 +1,4 @@
-Lumio Aquarium
+Aquarium
 Original art and code: MIT, see LICENSE.
 
 golang.org/x/sys

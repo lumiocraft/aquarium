@@ -1,6 +1,6 @@
-# Lumio Aquarium
+# Aquarium
 
-[![CI](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-aquarium/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-aquarium?color=555555)](https://github.com/lumiocraft/lumio-aquarium/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/aquarium/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/aquarium/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/aquarium?color=555555)](https://github.com/lumiocraft/aquarium/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 A little music-reactive pixel fish tank for the corner of your desktop. Six kinds of fish, five color themes, bubbles, seaweed, and a tiny feeding ritual. No dying fish, chores or guilt when you close it.
 
@@ -8,7 +8,7 @@ A little music-reactive pixel fish tank for the corner of your desktop. Six kind
 
 ## Portable Windows app
 
-Download the ZIP from **Releases**, extract it, run `lumio-aquarium.exe`. Pick `amd64` for most PCs or `arm64` for Windows on ARM. No installer, login or internet needed. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
+Download the ZIP from **Releases**, extract it, run `aquarium.exe`. Pick `amd64` for most PCs or `arm64` for Windows on ARM. No installer, login or internet needed. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
 
 ## Play
 
@@ -39,7 +39,7 @@ Go 1.22+:
 ```sh
 go test ./...
 go vet ./...
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o lumio-aquarium.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o aquarium.exe .
 ```
 
 `sh build.sh` or `./build.ps1` creates a portable ZIP. The release workflow builds amd64/arm64 ZIPs and SHA256 checksums.
@@ -51,7 +51,7 @@ go run . --export-gif demo.gif
 go run . --export-sheet themes.png
 ```
 
-`lumio-aquarium.exe --selftest` opens a window, changes all themes, feeds fish and checks painted pixels before exiting. Unit tests exercise bounded fish, pause, feeding cooldown, food cleanup and theme renders.
+`aquarium.exe --selftest` opens a window, changes all themes, feeds fish and checks painted pixels before exiting. Unit tests exercise bounded fish, pause, feeding cooldown, food cleanup and theme renders.
 
 ## Testing limits
 

@@ -2,6 +2,6 @@
 
 package main
 
-import "github.com/lumiocraft/lumio-aquarium/internal/overlay"
+import "github.com/lumiocraft/aquarium/internal/overlay"
 
 func run(scale int, self bool) error { return overlay.Run(version, scale, self) }

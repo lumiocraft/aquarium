@@ -21,8 +21,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-aquarium/internal/aquarium"
-	"github.com/lumiocraft/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/aquarium/internal/aquarium"
+	"github.com/lumiocraft/aquarium/internal/beat"
 )
 
 var (
@@ -131,7 +131,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioAquarium"
-	repoURL    = "https://github.com/lumiocraft/lumio-aquarium"
+	repoURL    = "https://github.com/lumiocraft/aquarium"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)
@@ -323,7 +323,7 @@ func Run(version string, scale int, selftest bool) error {
 	if a.cfg.Lock {
 		ex |= wsExTransp
 	}
-	hwnd, _, er := pCreateWindowEx.Call(ex, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Aquarium"))), wsPopup, 0, 0, uintptr(a.rend.W), uintptr(a.rend.H), 0, 0, inst, 0)
+	hwnd, _, er := pCreateWindowEx.Call(ex, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Aquarium"))), wsPopup, 0, 0, uintptr(a.rend.W), uintptr(a.rend.H), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", er)
 	}
@@ -599,7 +599,7 @@ func (a *app) setAutorun(on bool) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Aquarium")
+	tip, _ := windows.UTF16FromString("Aquarium")
 	copy(nd.Tip[:], tip)
 	return nd
 }
@@ -701,7 +701,7 @@ func (a *app) showMenu() {
 		fn(s)
 		add(m, mfPopup, s, title)
 	}
-	add(m, mfString|mfGrayed, 0, "Lumio Aquarium, click to feed / drag to move")
+	add(m, mfString|mfGrayed, 0, "Aquarium, click to feed / drag to move")
 	pl := "Pause"
 	if a.model.Paused {
 		pl = "Resume"

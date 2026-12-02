@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-aquarium
+module github.com/lumiocraft/aquarium
 
 go 1.22.0
 

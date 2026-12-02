@@ -1,11 +1,11 @@
-// Lumio Aquarium, a tiny original pixel fish tank for Windows.
+// Aquarium, a tiny original pixel fish tank for Windows.
 package main
 
 import (
 	"flag"
 	"fmt"
-	"github.com/lumiocraft/lumio-aquarium/internal/aquarium"
-	"github.com/lumiocraft/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/aquarium/internal/aquarium"
+	"github.com/lumiocraft/aquarium/internal/beat"
 	"image"
 	"image/color"
 	"image/draw"
@@ -25,7 +25,7 @@ func main() {
 	flag.Parse()
 	switch {
 	case *ver:
-		fmt.Println("Lumio Aquarium", version)
+		fmt.Println("Aquarium", version)
 	case *gif != "":
 		m := aquarium.New(4, 10)
 		m.MusicOn = true

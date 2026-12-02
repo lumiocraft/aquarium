@@ -2,7 +2,7 @@
 package aquarium
 
 import (
-	"github.com/lumiocraft/lumio-aquarium/internal/beat"
+	"github.com/lumiocraft/aquarium/internal/beat"
 	"math"
 	"math/rand"
 )

@@ -10,13 +10,13 @@ jobs:
         with: { go-version-file: go.mod }
       - run: go vet ./...
       - run: go test ./...
-      - run: go build -o lumio-aquarium.exe .
+      - run: go build -o aquarium.exe .
       - name: Selftest and real Windows desktop screenshot
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms
           Add-Type -AssemblyName System.Drawing
-          $p = Start-Process -FilePath ./lumio-aquarium.exe -ArgumentList '--selftest' -PassThru -RedirectStandardOutput selftest.txt -RedirectStandardError selftest-errors.txt
+          $p = Start-Process -FilePath ./aquarium.exe -ArgumentList '--selftest' -PassThru -RedirectStandardOutput selftest.txt -RedirectStandardError selftest-errors.txt
           Start-Sleep -Seconds 3
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $bitmap = New-Object System.Drawing.Bitmap($b.Width, $b.Height)

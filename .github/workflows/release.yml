@@ -17,9 +17,9 @@ jobs:
           V=${GITHUB_REF_NAME#v}
           for A in amd64 arm64; do
             mkdir -p dist/$A
-            GOOS=windows GOARCH=$A go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$V" -o dist/$A/lumio-aquarium.exe .
+            GOOS=windows GOARCH=$A go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$V" -o dist/$A/aquarium.exe .
             cp LICENSE NOTICE.md README.md dist/$A/
-            (cd dist/$A && zip -q ../LumioAquarium-$V-windows-$A.zip lumio-aquarium.exe LICENSE NOTICE.md README.md)
+            (cd dist/$A && zip -q ../LumioAquarium-$V-windows-$A.zip aquarium.exe LICENSE NOTICE.md README.md)
           done
           (cd dist && sha256sum *.zip > SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
