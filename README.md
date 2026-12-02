@@ -60,3 +60,7 @@ Race tests, model tests, Windows-target vet and amd64/arm64 cross-builds have pa
 ## License
 
 MIT, original code and pixel art. The only external module is `golang.org/x/sys`, BSD-style license, included in NOTICE.md. No assets or code copied from another aquarium project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
