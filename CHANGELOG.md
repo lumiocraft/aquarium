@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-03
+
+Release re-cut so the download file names match the product name. No code change from the previous version.
+
 ## 1.0.1
 
 - Warm palette restyle: all five themes now use coral, amber, leaf, peach and ember tones (no blue, violet or cyan hues). Moon lagoon is now Ember night, Mint pond is Meadow pond, Deep sea is Deep ember.
