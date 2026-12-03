@@ -31,7 +31,7 @@ No installer, login or internet connection is needed. The exe is unsigned, so Wi
 
 ## Local and simple
 
-No network calls, analytics, microphone, screen capture, keyboard hook, raw audio capture, accounts or cloud sync. A Windows speaker meter supplies one loudness number per sample; nothing is recorded. Position, size, fish count, theme and settings save under `%AppData%\Lumio\Aquarium\config.json`. Fish positions and food are not saved. The tank resets when restarted. Nothing needs feeding while the app is closed.
+No network calls, analytics, microphone, screen capture, keyboard hook, raw audio capture, accounts or cloud sync. A Windows speaker meter supplies one loudness number per sample; nothing is recorded. Position, size, fish count, theme and settings save under `%AppData%\Aquarium\config.json`. Fish positions and food are not saved. The tank resets when restarted. Nothing needs feeding while the app is closed.
 
 **Start with Windows** adds a current-user Run entry only when enabled. Turn it off before deleting the executable. Delete the config folder to reset settings. Fullscreen hiding uses Windows' notification-state hint, which is a heuristic, not perfect game detection. The tank is opaque, not a live wallpaper; keep it small or use click-through so it stays out of the way.
 

@@ -23,6 +23,7 @@ import (
 
 	"github.com/lumiocraft/aquarium/internal/aquarium"
 	"github.com/lumiocraft/aquarium/internal/beat"
+	"github.com/lumiocraft/aquarium/internal/migrate"
 )
 
 var (
@@ -127,11 +128,12 @@ const (
 	idQuit     = 4
 	idSizeBase = 10
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioAquarium"
-	repoURL    = "https://github.com/lumiocraft/aquarium"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Aquarium"
+	oldRunValue = "LumioAquarium" // written by versions before the rename
+	repoURL     = "https://github.com/lumiocraft/aquarium"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)
@@ -252,9 +254,19 @@ func cfgPath() string {
 	if e != nil {
 		d = os.TempDir()
 	}
+	return filepath.Join(d, "Aquarium", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	d, e := os.UserConfigDir()
+	if e != nil {
+		d = os.TempDir()
+	}
 	return filepath.Join(d, "Lumio", "Aquarium", "config.json")
 }
 func (a *app) loadConfig() {
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Scale: 2, Count: 8}
 	if b, e := os.ReadFile(cfgPath()); e == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -284,7 +296,7 @@ func Run(version string, scale int, selftest bool) error {
 	defer runtime.UnlockOSThread()
 	pSetProcessDPIAware.Call()
 	initCOM()
-	name := `Local\LumioAquariumSingleton`
+	name := `Local\AquariumSingleton`
 	if selftest {
 		name += "Test"
 	}
@@ -314,7 +326,7 @@ func Run(version string, scale int, selftest bool) error {
 	a.taskbar = uint32(a.regMsg("TaskbarCreated"))
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioAquariumWindow")
+	cls := u16("AquariumWindow")
 	wc := wndClassEx{Size: uint32(unsafe.Sizeof(wndClassEx{})), WndProc: syscall.NewCallback(wndProc), Instance: inst, Cursor: cur, ClassName: cls}
 	if r, _, er := pRegisterClassEx.Call(uintptr(unsafe.Pointer(&wc))); r == 0 {
 		return fmt.Errorf("RegisterClassEx: %w", er)
@@ -577,8 +589,27 @@ func (a *app) autorunOn() bool {
 		return false
 	}
 	defer k.Close()
+	if _, _, err = k.GetStringValue(runValue); err == nil {
+		return true
+	}
+	// A version before the rename registered the old value name; carry it over.
+	migrateAutorun()
 	_, _, err = k.GetStringValue(runValue)
 	return err == nil
+}
+
+// migrateAutorun copies the startup entry of older versions to the new value
+// name once. It never overwrites the new value and leaves the old one in place.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }
 
 func (a *app) setAutorun(on bool) {
@@ -591,8 +622,10 @@ func (a *app) setAutorun(on bool) {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
 		}
+		_ = k.DeleteValue(oldRunValue)
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -730,7 +763,7 @@ func (a *app) showMenu() {
 	add(m, chk(!a.cfg.KeepInGame), idFullscreen, "Hide in fullscreen apps")
 	add(m, chk(a.cfg.Lock), idLock, "Click-through")
 	add(m, chk(a.autorunOn()), idAutorun, "Start with Windows")
-	add(m, mfString, idGitHub, "Lumio on GitHub")
+	add(m, mfString, idGitHub, "Lumiocraft on GitHub")
 	add(m, mfString, idQuit, "Quit")
 	var pt point
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
