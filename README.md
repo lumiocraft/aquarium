@@ -6,9 +6,14 @@ A little music-reactive pixel fish tank for the corner of your desktop. Six kind
 
 ![Original pixel aquarium, scripted preview](assets/demo.gif)
 
-## Portable Windows app
+## Start here on Windows
 
-Download the ZIP from **Releases**, extract it, run `aquarium.exe`. Pick `amd64` for most PCs or `arm64` for Windows on ARM. No installer, login or internet needed. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
+1. Open [Releases](https://github.com/lumiocraft/aquarium/releases/latest) and download `aquarium-1.0.2-windows-amd64.zip`. That is the build for most PCs; take `aquarium-1.0.2-windows-arm64.zip` only on Windows on ARM.
+2. Right-click the ZIP and choose **Extract All**, then keep the folder. There is nothing to install.
+3. Open the folder and double-click `aquarium.exe`. A small tank appears in the corner of the screen, with a tray icon next to the clock.
+4. Click the tank to sprinkle food. Right-click the tank or the tray icon for themes, fish count, size and the rest.
+
+No installer, login or internet connection is needed. The exe is unsigned, so Windows SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
 
 ## Play
 
